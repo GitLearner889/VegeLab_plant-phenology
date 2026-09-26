@@ -463,3 +463,26 @@ species_matrix <- species_by_class |>
               values_fill = "-")  # affiche "-" si aucun site
 
 print(species_matrix)
+
+##### 5.3 Ibutton/station info ####
+
+station_status = as_tibble(read.csv(here("data/data_sites/station-status_2026-09-26.csv")))
+
+data_sites_infos_final_ib = data_sites_infos_final |> 
+  mutate(site_id = as.character(site_id)) |> 
+  left_join(station_status |> 
+              mutate(station_status = paste(state,status,sep = "-")) |> 
+              dplyr::select(site_id, station_status),
+            by = "site_id") |> 
+  mutate(station_status = case_when(
+    is.na(station_status) ~  "NONE",
+    T~ station_status
+  )) |> 
+  mutate(ibutton = ifelse(station_status == "DEPLOYED-active", F,T))
+
+data_sites_infos_final_ib |> 
+  filter(ibutton) |> nrow()
+
+data_sites_infos_final_ib |> 
+  filter(type_site != "none" & ibutton) |> 
+  dplyr::select(site_id,type_site,station_status,ibutton)
