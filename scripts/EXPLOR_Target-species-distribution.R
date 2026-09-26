@@ -486,3 +486,6 @@ data_sites_infos_final_ib |>
 data_sites_infos_final_ib |> 
   filter(type_site != "none" & ibutton) |> 
   dplyr::select(site_id,type_site,station_status,ibutton)
+
+data_sites_infos_final_ib |> 
+  filter(type_site != "none")
