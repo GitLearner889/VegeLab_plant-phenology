@@ -38,4 +38,15 @@ data_sites |>
   theme_bw() +
   labs(x = "Intensité de gestion", y = "Temperature nocturne moyenne")
 
+data_seeds_long |>
+  mutate(presence_abs = ifelse(nb_ind ==0, 0, 1) ) |> 
+  group_by(site_id) |> 
+  mutate(nb_spe = sum(presence_abs)) |> 
+  ungroup() |> 
+  filter(presence_abs == 1) |> 
+  ggplot(aes(x = as.factor(site_id), y = nb_spe/nb_spe, fill = spe_name)) +
+  geom_col() +
+  theme_minimal() +
+  labs(x = "Site", y = "Nombre d'espèces présentes et récoltées", fill = "Espèces")
+
 
