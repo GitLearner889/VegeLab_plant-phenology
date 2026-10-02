@@ -155,7 +155,7 @@ trgtspe_management_indices =  data_trgtspe_session_mngt|>
 
 #### 4. Temperature data ####
 
-data_temp = read.csv2(file = here("data/data_environment/ibutton_daily_temperature_corr_and_interpolated.csv"))
+data_temp = read.csv2(file = here("data/data_evolville/data_environment/ibutton_daily_temperature_corr_and_interpolated.csv"))
 
 data_temp_60sites = data_temp |> 
   filter(nb_sites_evaluated == 60 )
@@ -479,7 +479,7 @@ print(species_matrix)
 
 ##### 5.3 Ibutton/station info ####
 
-station_status = as_tibble(read.csv(here("data/data_sites/station-status_2026-09-26.csv")))
+station_status = as_tibble(read.csv(here("data/data_evolville/data_sites/station-status_2026-09-26.csv")))
 
 data_sites_infos_final_ib = data_sites_infos_final |> 
   mutate(site_id = as.character(site_id)) |> 
