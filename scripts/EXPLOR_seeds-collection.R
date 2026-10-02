@@ -24,6 +24,14 @@ data_seeds_long = data_seeds |>
                            labels = c("Achillea millefolium","Dactylis glomerata","Lotus corniculatus","Plantago lanceolata","Trifolium pratense","Trifolium repens")),
          nb_ind = as.numeric(ifelse(nb_ind == ">10", 12, nb_ind)))
 
+pal_site_categories = c("Fr/NF" = "#2166AC","Fr/F"  = "#67A9CF",  "Ch/NF" = "#EF8A62",  "Ch/F"  = "#B2182B")
+
+pal_target_species = c("Achillea millefolium" = "#90D3AA",
+                       "Dactylis glomerata" = "#D88692",
+                       "Lotus corniculatus"= "#E6C11C",
+                       "Plantago lanceolata"= "#734B1A",
+                       "Trifolium pratense"= "#B55291",
+                       "Trifolium repens"= "#BAB8B8")
 
 data_seeds_long |> 
   left_join(data_sites |> 
@@ -36,7 +44,11 @@ data_seeds_long |>
   geom_hline(yintercept = 12) +
   geom_vline(xintercept = 4) +
   theme_bw() +
-  labs(x = "Intensité de gestion", y = "Temperature nocturne moyenne", size = "Individus\ndifférents")
+  labs(x = "Intensité de gestion", y = "Temperature nocturne moyenne", size = "Individus\ndifférents") +
+  theme(axis.title = element_text(size = 16),
+        axis.text = element_text(size = 14),
+        legend.text = element_text(size = 12),
+        legend.title = element_text(size = 16))
 
 data_sites |> 
   filter(site_id %in% data_seeds_long$site_id) |> 
@@ -46,7 +58,9 @@ data_sites |>
   geom_hline(yintercept = 12) +
   geom_vline(xintercept = 4) +
   theme_bw() +
-  labs(x = "Intensité de gestion", y = "Temperature nocturne moyenne")
+  labs(x = "Intensité de gestion", y = "Temperature nocturne moyenne") +
+  theme(axis.title = element_text(size = 16),
+        axis.text = element_text(size = 14))
 
 data_seeds_long |>
   mutate(presence_abs = ifelse(nb_ind ==0, 0, 1) ) |> 
@@ -56,8 +70,13 @@ data_seeds_long |>
   filter(presence_abs == 1) |> 
   ggplot(aes(x = as.factor(site_id), y = nb_spe/nb_spe, fill = spe_name)) +
   geom_col() +
+  scale_fill_manual(values = pal_target_species) +
   theme_minimal() +
-  labs(x = "Site", y = "Nombre d'espèces présentes et récoltées", fill = "Espèces")
+  labs(x = "Sites", y = "Nombre d'espèces présentes et récoltées", fill = "Espèces") +
+  theme(axis.title = element_text(size = 16),
+        axis.text = element_text(size = 14),
+        legend.text = element_text(size = 12),
+        legend.title = element_text(size = 16))
 
 # Carte des sites echantillonnees
 df_sites_map <- data_sites |> 
@@ -93,14 +112,18 @@ table_presence = data_nb_spe_per_cate|>
               values_fill = 0)
 
 
-pal_site_categories = c("Fr/NF" = "#2166AC","Fr/F"  = "#67A9CF",  "Ch/NF" = "#EF8A62",  "Ch/F"  = "#B2182B")
 
 data_nb_spe_per_cate |> 
   ggplot(aes(x =spe_name, y =n, fill = gradient)) +
   geom_col(position = position_dodge(width = 0.65), width = 0.65) +
   scale_fill_manual(values = pal_site_categories) +
   theme_minimal() +
-  labs(fill = "Catégories", x = "", y = "Nombre de sites")
+  labs(fill = "Catégories", x = "", y = "Nombre de sites") +
+  theme(axis.title = element_text(size = 16),
+        axis.text.y = element_text(size = 14),
+        axis.text.x = element_text(size = 10),
+        legend.text = element_text(size = 12),
+        legend.title = element_text(size = 16))
 
 data_nb_spe_per_cate |> 
   ggplot(aes(x =spe_name, y =n, fill = gradient)) +
