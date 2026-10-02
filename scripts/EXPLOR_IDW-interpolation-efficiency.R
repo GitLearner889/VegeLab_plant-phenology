@@ -2,7 +2,7 @@
  
  #### 1. Initialization ####
  ##### 1.1 Data importation ####
- df_temp_all_cor = read.csv2(here("data/data_environment/ibutton_daily_temperature_corr_and_interpolated.csv")) |> 
+ df_temp_all_cor = read.csv2(here("data/data_evolville/data_environment/ibutton_daily_temperature_corr_and_interpolated.csv")) |> 
    dplyr::select(-X)
  df_temp_all_obs = df_temp_all_cor |> 
    filter(data_type == "observed")
