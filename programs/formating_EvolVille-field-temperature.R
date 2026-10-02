@@ -15,9 +15,9 @@ require(tidyr)
 #### 0. Data importation ####
 
 # iButton data retrival 
-df_temperature_all_raw = read.table(here("data/data_environment/ibutton_all.txt"), header = T, sep = "\t")
+df_temperature_all_raw = read.table(here("data/data_evolville/data_environment/ibutton_all.txt"), header = T, sep = "\t")
 # site location data retrival
-df_sites_info = read_excel(here("data/site.xlsx"))
+df_sites_info = read_excel(here("data/data_evolville/data_sites/site.xlsx"))
 
 #### 1. Data cleaning ####
 
