@@ -28,4 +28,14 @@ data_seeds_long |>
   theme_bw() +
   labs(x = "Intensité de gestion", y = "Temperature nocturne moyenne", size = "Individus\ndifférents")
 
+data_sites |> 
+  filter(site_id %in% data_seeds_long$site_id) |> 
+  ggplot(aes(x = mean_mngt_class, y = mean_temperature_Night, label = site_id)) +
+  geom_point() +
+  geom_text_repel(size = 5) +
+  geom_hline(yintercept = 12) +
+  geom_vline(xintercept = 4) +
+  theme_bw() +
+  labs(x = "Intensité de gestion", y = "Temperature nocturne moyenne")
+
 
