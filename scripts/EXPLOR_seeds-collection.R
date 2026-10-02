@@ -1,6 +1,16 @@
 source(here::here("programs/libraries.R"))
 
 data_sites = read.csv2(here("data/data_evolville/data_sites/ sites_temp_mngt_infos.csv"))
+data_sites_position = read_excel(here("data/data_evolville/data_sites/site.xlsx")) |> 
+  rename(site_lon = site_lon_flora,
+         site_lat = site_lat_flora) |> 
+  dplyr::select(site_id, site_lon, site_lat) |> 
+  mutate(site_id = as.numeric(site_id),
+         site_lon = as.numeric(site_lon),
+         site_lat = as.numeric(site_lat))
+data_sites = data_sites |> 
+  left_join(data_sites_position, by = "site_id")
+rm(data_sites_position)  
 data_seeds = read.csv2(here("data/data_field/field-seeds-collection.csv"))
 
 data_seeds_long = data_seeds |> 
@@ -49,4 +59,26 @@ data_seeds_long |>
   theme_minimal() +
   labs(x = "Site", y = "Nombre d'espèces présentes et récoltées", fill = "Espèces")
 
+# Carte des sites echantillonnees
+df_sites_map <- data_sites |> 
+  filter(site_id %in% data_seeds_long$site_id) |> 
+  st_as_sf(coords = c("site_lon", "site_lat"), crs = 4326) |> 
+  st_transform(3857)
+
+basemap <- get_tiles(st_buffer(df_sites_map, dist = 1000),
+                     provider = "OpenStreetMap", 
+                     zoom = 12, 
+                     crop = TRUE)
+
+df_sites_map |> ggplot() +
+  layer_spatial(basemap) +
+  geom_sf(size = 3, color = "black") +
+  geom_text_repel(aes(geometry = geometry, label = site_id),
+                  stat = "sf_coordinates",
+                  size = 4,
+                  box.padding = 0.4,
+                  fontface = "bold",
+                  seed = 1312) +
+  coord_sf() +
+  theme_void()
 
