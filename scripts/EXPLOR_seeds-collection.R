@@ -82,3 +82,29 @@ df_sites_map |> ggplot() +
   coord_sf() +
   theme_void()
 
+data_nb_spe_per_cate = data_seeds_long |> 
+  filter(nb_ind >= 3) |> 
+  distinct(site_id, gradient, spe_name) |> 
+  count(gradient, spe_name) 
+
+table_presence = data_nb_spe_per_cate|> 
+  pivot_wider(names_from = spe_name,
+              values_from = n,
+              values_fill = 0)
+
+
+pal_site_categories = c("Fr/NF" = "#2166AC","Fr/F"  = "#67A9CF",  "Ch/NF" = "#EF8A62",  "Ch/F"  = "#B2182B")
+
+data_nb_spe_per_cate |> 
+  ggplot(aes(x =spe_name, y =n, fill = gradient)) +
+  geom_col(position = position_dodge(width = 0.65), width = 0.65) +
+  scale_fill_manual(values = pal_site_categories) +
+  theme_minimal() +
+  labs(fill = "Catégories", x = "", y = "Nombre de sites")
+
+data_nb_spe_per_cate |> 
+  ggplot(aes(x =spe_name, y =n, fill = gradient)) +
+  geom_col(position = "stack") +
+  scale_fill_manual(values = pal_site_categories) +
+  theme_minimal() +
+  labs(fill = "Catégories", x = "", y = "Nombre de sites")
