@@ -2,10 +2,10 @@ source(here::here("programs/libraries.R"))
 
 #### 0. Data importation ####
 # Import plant data
-data_sqr = read_excel(here("data/data_plant/Square2020_2025.xlsx")) # quadrat distribution
-data_traits = read_excel(here("data/data_plant/TraitsBDD2020_2025.xlsx")) # trait for each species
-data_cwm = read_excel(here("data/data_plant/CWM2020_2025.xlsx")) # community weighted mean per session
-data_quanti = read_excel(here("data/data_plant/Quanti2020_2025.xlsx")) # quantitative indices per session
+data_sqr = read_excel(here("data/data_evolville/data_plant/Square2020_2025.xlsx")) # quadrat distribution
+data_traits = read_excel(here("data/data_evolville/data_plant/TraitsBDD2020_2025.xlsx")) # trait for each species
+data_cwm = read_excel(here("data/data_evolville/data_plant/CWM2020_2025.xlsx")) # community weighted mean per session
+data_quanti = read_excel(here("data/data_evolville/data_plant/Quanti2020_2025.xlsx")) # quantitative indices per session
 # Rename dataframes variables
 data_sqr = data_sqr |> 
   rename(site_id = SITE,
@@ -375,6 +375,19 @@ data_sites_infos |>
   geom_text_repel() +
   theme_bw() +
   theme(legend.position = "none")
+
+library(leaflet)
+leaflet(data_sites_infos |> 
+          mutate(site_color = case_when(
+  type_site == "back_up" ~ "#670045",
+  type_site == "prospected" ~ "#124589",
+  T ~ "#509900"))) |> 
+ # addTiles() |> 
+  addCircles(lng = ~ site_lon, lat = ~ site_lat, color = ~site_color, popup = ~site_id, 
+             popupOptions = popupOptions(
+               autoClose = FALSE, 
+               closeOnClick = FALSE
+             ))
 
 ###### 5.2.2 Site ranking  ####
 sites_raking = data_sites_infos |> 
