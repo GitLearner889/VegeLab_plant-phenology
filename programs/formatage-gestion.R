@@ -1,8 +1,8 @@
 source(here::here("programs","libraries.R"))
 
 #### Data retrieval ####
-sheets = excel_sheets(here("data/data_management/gestion_2026-09-14.xlsx"))
-df_management_raw = read_excel(here("data/data_management/gestion_2026-09-14.xlsx"), sheets[1])
+sheets = excel_sheets(here("data/data_evolville/data_management/gestion_2026-09-14.xlsx"))
+df_management_raw = read_excel(here("data/data_evolville/data_management/gestion_2026-09-14.xlsx"), sheets[1])
 
 ##### 2.2 Variables de gestion #####
 
