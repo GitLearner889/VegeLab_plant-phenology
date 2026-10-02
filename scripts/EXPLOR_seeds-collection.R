@@ -15,5 +15,17 @@ data_seeds_long = data_seeds |>
          nb_ind = as.numeric(ifelse(nb_ind == ">10", 12, nb_ind)))
 
 
+data_seeds_long |> 
+  left_join(data_sites |> 
+              dplyr::select(site_id, mean_mngt_class,mean_temperature_Night), 
+            by = "site_id") |> 
+  mutate(nb_ind = ifelse(nb_ind == 0, NA, nb_ind)) |> 
+  ggplot(aes(x = mean_mngt_class, y = mean_temperature_Night, size = nb_ind)) +
+  geom_point(alpha = 0.7) +
+  facet_wrap(~spe_name) +
+  geom_hline(yintercept = 12) +
+  geom_vline(xintercept = 4) +
+  theme_bw() +
+  labs(x = "Intensité de gestion", y = "Temperature nocturne moyenne", size = "Individus\ndifférents")
 
 
