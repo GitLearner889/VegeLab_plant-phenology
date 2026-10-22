@@ -1,5 +1,7 @@
 source(here::here("programs/libraries.R"))
 
+#### 1. Data importation ####
+# Sites
 data_sites = read.csv2(here("data/data_evolville/data_sites/ sites_temp_mngt_infos.csv"))
 data_sites_position = read_excel(here("data/data_evolville/data_sites/site.xlsx")) |> 
   rename(site_lon = site_lon_flora,
@@ -11,8 +13,8 @@ data_sites_position = read_excel(here("data/data_evolville/data_sites/site.xlsx"
 data_sites = data_sites |> 
   left_join(data_sites_position, by = "site_id")
 rm(data_sites_position)  
+# Seed collected
 data_seeds = read.csv2(here("data/data_field/field-seeds-collection.csv"))
-
 data_seeds_long = data_seeds |> 
   filter(!is.na(date) & date != "") |> 
   dplyr::select(-Commentaires) |> 
@@ -24,8 +26,8 @@ data_seeds_long = data_seeds |>
                            labels = c("Achillea millefolium","Dactylis glomerata","Lotus corniculatus","Plantago lanceolata","Trifolium pratense","Trifolium repens")),
          nb_ind = as.numeric(ifelse(nb_ind == ">10", 12, nb_ind)))
 
+# Creation of palettes
 pal_site_categories = c("Fr/NF" = "#2166AC","Fr/F"  = "#67A9CF",  "Ch/NF" = "#EF8A62",  "Ch/F"  = "#B2182B")
-
 pal_target_species = c("Achillea millefolium" = "#90D3AA",
                        "Dactylis glomerata" = "#D88692",
                        "Lotus corniculatus"= "#E6C11C",
@@ -33,6 +35,9 @@ pal_target_species = c("Achillea millefolium" = "#90D3AA",
                        "Trifolium pratense"= "#B55291",
                        "Trifolium repens"= "#BAB8B8")
 
+#### 2. Graphs ####
+
+# For each species look which sites were sampled according to mean night temperature and management intensity
 data_seeds_long |> 
   left_join(data_sites |> 
               dplyr::select(site_id, mean_mngt_class,mean_temperature_Night), 
@@ -50,6 +55,7 @@ data_seeds_long |>
         legend.text = element_text(size = 12),
         legend.title = element_text(size = 16))
 
+# Distribution of site according to night temperature and management intensity
 data_sites |> 
   filter(site_id %in% data_seeds_long$site_id) |> 
   ggplot(aes(x = mean_mngt_class, y = mean_temperature_Night, label = site_id)) +
@@ -62,6 +68,7 @@ data_sites |>
   theme(axis.title = element_text(size = 16),
         axis.text = element_text(size = 14))
 
+# For each site, number of species collected 
 data_seeds_long |>
   mutate(presence_abs = ifelse(nb_ind ==0, 0, 1) ) |> 
   group_by(site_id) |> 
@@ -78,17 +85,16 @@ data_seeds_long |>
         legend.text = element_text(size = 12),
         legend.title = element_text(size = 16))
 
-# Carte des sites echantillonnees
+# Map of sampled sites
 df_sites_map <- data_sites |> 
   filter(site_id %in% data_seeds_long$site_id) |> 
   st_as_sf(coords = c("site_lon", "site_lat"), crs = 4326) |> 
   st_transform(3857)
 
-basemap <- get_tiles(st_buffer(df_sites_map, dist = 1000),
+basemap <- maptiles::get_tiles(st_buffer(df_sites_map, dist = 1000),
                      provider = "OpenStreetMap", 
                      zoom = 12, 
                      crop = TRUE)
-
 df_sites_map |> ggplot() +
   layer_spatial(basemap) +
   geom_sf(size = 3, color = "black") +
@@ -101,18 +107,20 @@ df_sites_map |> ggplot() +
   coord_sf() +
   theme_void()
 
-data_nb_spe_per_cate = data_seeds_long |> 
-  filter(nb_ind >= 3) |> 
-  distinct(site_id, gradient, spe_name) |> 
-  count(gradient, spe_name) 
 
+
+
+# Per species, number of sites of each category where seed were found (when over 3 individuals sampled)
 table_presence = data_nb_spe_per_cate|> 
   pivot_wider(names_from = spe_name,
               values_from = n,
               values_fill = 0)
-
-
-
+print(table_presence)
+# Associated graph (side)
+data_nb_spe_per_cate = data_seeds_long |> 
+  filter(nb_ind >= 3) |> 
+  distinct(site_id, gradient, spe_name) |> 
+  count(gradient, spe_name) 
 data_nb_spe_per_cate |> 
   ggplot(aes(x =spe_name, y =n, fill = gradient)) +
   geom_col(position = position_dodge(width = 0.65), width = 0.65) +
@@ -124,10 +132,11 @@ data_nb_spe_per_cate |>
         axis.text.x = element_text(size = 10),
         legend.text = element_text(size = 12),
         legend.title = element_text(size = 16))
-
+# Associated graph (stack)
 data_nb_spe_per_cate |> 
   ggplot(aes(x =spe_name, y =n, fill = gradient)) +
   geom_col(position = "stack") +
   scale_fill_manual(values = pal_site_categories) +
   theme_minimal() +
   labs(fill = "Catégories", x = "", y = "Nombre de sites")
+
