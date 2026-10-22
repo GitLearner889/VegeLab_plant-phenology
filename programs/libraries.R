@@ -11,3 +11,5 @@ require(sf)
 # Graphs
 library(ggplot2)
 library(ggrepel)
+library(maptiles)
+library(ggspatial)
