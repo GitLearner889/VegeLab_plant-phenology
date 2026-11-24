@@ -16,10 +16,60 @@ The project is organized into 5 main folders, which are further divided into sub
 
 ## Script details
 
-- *EXPLOR_IDW-interpolation-efficiency*: code to test the ability of inverse-distance weightning to correctly interpolate missing data **(active code, under development)**
+- *EXPLOR_IDW-interpolation-efficiency*: code to test the ability of inverse-distance weighting to correctly interpolate missing data **(active code, under development)**
+
+- *EXPLOR_raw-temperature*: analyzes the raw data from iButton. The first step is to determine the number of observations made each day and the periods for which no data was recorded, and then to examine the differences between “hot” and “cold” sites, as well as year-to-year variations. **(active code, completed)**
 
 - *EXPLOR_Species-selection-for-sampling*: explore the distribution of all species observed at EvolVille sites along the management intensity gradient and the nighttime temperature gradient **(active code, completed)**
 
 - *EXPLOR_Target-species-distribution*: explore the distribution of the 6 target species across sites + maps of sites identified for sampling + relationship between temperature and management, by site or by species **(active code, completed)**
 
 - *GRAPHS_seeds-collection*: a set of graphs summarizing the results of the seed collection campaign for the 6 target species at 20 sites **(active code, completed)**
+
+## Programs details
+
+- *libraries*: all the libraries required to run all the project’s codes **(active code, completed)**
+
+- *FORMAT_EvolVille-field-temperature*: code that retrieves raw data from iButtons, cleans it, calculates the daily average, and then computes several indices (average daytime and nighttime temperatures, daily site ranking), before interpolating missing temperature data when possible (more than 30 sites with data) and, finally, generating several data tables that can be imported **(active code, completed)**
+
+- *FORMAT_management*: code that retrieves raw management data, standardizes it, and **generates** a final, usable data frame **(active code, completed)**
+
+## Data details
+
+The **data** folder is divided into two separate subfolders: **data_evolville**, which contains all measurement and observation data related to the environment and plants, and **data_field**, which contains details of the data collected during the field campaign conducted in late September 2026.
+
+### Detailed information on EvolVille data
+
+- *data_envrionnement*:
+
+  - *ibutton_all.txt*: raw data from iButtons installed at EvolVille sites (from 2019-07-22 to 2026-05-05).
+
+  - *ibutton_daily_temperature_corr_and_interpolated.csv*: corrected iButton data, averaged in a daily baisis, and interpolated by the *FORMAT_temperature* program.
+
+  - *ibutton_monthly_temperature_corr.csv*: corrected iButton data averaged on a monthly baisis by the *FORMAT_temperature* program.
+
+- *data_management*:
+
+  - *gestion_2026-09-14*: raw management data provided by the management stakeholders (last udpade on September 14 2026)
+
+- *data_plant*:
+
+  - *CWM2020_2025.xlsx*: table summarizing, for each floristic survey, its functional indices calculated from the raw data and traits database
+
+  - *Quanti2020_2025.xlsx*: table summarizing, for each floristic survey, its ecological indices calculated from the raw data (specific richness, total abundance, Shannon index, Simpson index)
+
+  - *Square2020_2025.xlsx*: field data on plants observed during floristic surveys; one line = one quadrat and one species
+
+  - *TraitsBDD2020_2025.xlsx*: table summarizing, for each species observed in EvolVille, the associated traits (e.g., flowering period, pollination mode, etc.)
+
+- *data_sites*:
+
+  - *site.xlsx*: table summarizing general information on EvolVille sites (id, name, location, etc.)
+
+  - *sites_temp_mngt_infos.csv*: table summarizing averaged information on temperature, management and abundance of target species for each site
+
+  - *station-status_2026-09-26.csv*: table summarizing, for each station, whether it has been deployed on an EvolVille site and its status (in service or out of service)
+
+### Detailed information on filed data
+
+- *field-seeds-collection.csv*: table listing the number of seeds of each species collected at each surveyed site, along with field notes
