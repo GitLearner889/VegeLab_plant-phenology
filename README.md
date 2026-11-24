@@ -14,7 +14,7 @@ The project is organized into 5 main folders, which are further divided into sub
 
 - **Scripts**: all code that serves a specific purpose on its own (analysis, data exploration, graphics, etc.)
 
-## Script details
+## Scripts details
 
 - *EXPLOR_IDW-interpolation-efficiency*: code to test the ability of inverse-distance weighting to correctly interpolate missing data **(active code, under development)**
 
