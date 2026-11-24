@@ -103,7 +103,7 @@ data_spe_distribution_2025 = temp_data |> # Dataframe of abundance of species ac
 
 #### 3. Management data ####
 # Retrieve management data 
-source(here("programs/formatage-gestion.R"))
+source(here("programs/FORMAT_management.R"))
 
 # Reduce dataframe to needed values
 data_mngt_reduced =  data_management |> 

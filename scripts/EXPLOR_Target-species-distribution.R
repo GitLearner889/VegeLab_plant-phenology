@@ -95,7 +95,7 @@ data_trgtspe_distribution_2025 = data_trgtspe_session_potential_sites |>
 
 #### 3. Management data ####
 # Retrieve management data 
-source(here("programs/formatage-gestion.R"))
+source(here("programs/FORMAT_management.R"))
 
 # Reduce dataframe to needed values
 data_mngt_reduced =  data_management |> 
