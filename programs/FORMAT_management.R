@@ -30,8 +30,9 @@ df_management = df_management_raw %>%
       fauche_periode == "tardive" ~  "T",
       fauche_periode == "toute l'année" ~ "PET",
       fauche_periode == "estivale et tardive" ~ "ET",
-      fauche_periode == "precoce" ~ "P",
-      fauche_periode == "precoce et tardive" ~ "PT",
+      fauche_periode == "precoce" | fauche_periode == "précoce" ~ "P",
+      fauche_periode == "precoce et estivale" | fauche_periode == "précoce et estivale" ~ "PE",
+      fauche_periode == "precoce et tardive" | fauche_periode == "précoce et tardive" ~ "PT",
       fauche_periode == "Non" ~ "PF",
       T ~ NA),
     fauche_residus = case_when(
